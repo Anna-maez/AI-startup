@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#fff8fa">
   <title>Mewsentry — The smarter cat flap</title>
   <meta name="description" content="A smarter cat flap that recognizes your cat, checks for prey, and protects your home with on-device AI.">
   <link rel="stylesheet" href="styles.css">
@@ -22,6 +22,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
+      <a href="#reports">Reports</a>
       <a href="#plans">Plans</a>
       <a class="nav-cta" href="#demo">Try the demo <span aria-hidden="true">↗</span></a>
     </nav>
@@ -157,6 +158,55 @@
       </div>
     </section>
 
+    <section class="report-section content-section" id="reports">
+      <div class="report-intro">
+        <p class="eyebrow">A little peace of mind, in a pretty little report</p>
+        <h2>See how Miso’s<br><span>days are going.</span></h2>
+        <p>A peek at the optional Mewsentry Plus activity report. Pick a time range, explore the visits, and spot the little patterns.</p>
+      </div>
+      <div class="report-card">
+        <div class="report-topline">
+          <div class="report-profile">
+            <span class="report-avatar" aria-hidden="true">🐱</span>
+            <span><strong>Miso’s activity</strong><small>Little paws, big adventures</small></span>
+          </div>
+          <div class="report-period" role="group" aria-label="Choose activity report range">
+            <button type="button" class="period-button" data-period="today" aria-pressed="false">Today</button>
+            <button type="button" class="period-button" data-period="week" aria-pressed="true">This week</button>
+          </div>
+        </div>
+        <p class="report-date" id="report-date">This week · sample report</p>
+        <div class="report-stats">
+          <div class="report-stat">
+            <span>Door visits</span>
+            <strong id="report-visits">32</strong>
+            <small>times Miso checked in</small>
+          </div>
+          <div class="report-stat">
+            <span>Prey pauses</span>
+            <strong id="report-pauses">4</strong>
+            <small>catches kept outside</small>
+          </div>
+          <div class="report-stat">
+            <span>Busy time</span>
+            <strong class="stat-time" id="report-busy">Saturday</strong>
+            <small>when Miso is most active</small>
+          </div>
+        </div>
+        <div class="chart-heading">
+          <div>
+            <strong id="chart-title">Miso’s visits</strong>
+            <span id="chart-caption">A little comings-and-goings chart</span>
+          </div>
+          <span class="chart-legend"><i></i> Door visits</span>
+        </div>
+        <div class="activity-chart" id="activity-chart" role="group" aria-label="Miso's door visits by day"></div>
+        <p class="chart-detail" id="chart-detail" aria-live="polite">Saturday: 7 door visits</p>
+        <div class="report-insight"><span aria-hidden="true">✦</span><p id="report-insight">Saturday was Miso’s biggest day with 7 visits.</p></div>
+        <p class="report-disclaimer">Fictional sample data for this concept demo. Real activity reports would require an actual device.</p>
+      </div>
+    </section>
+
     <section class="privacy-band">
       <div class="privacy-icon" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none"><path d="M24 6 39 12v11c0 10-6 16-15 20C15 39 9 33 9 23V12l15-6Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m17 24 5 5 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -207,6 +257,28 @@
         </article>
       </div>
       <p class="pricing-note">Illustrative concept pricing for this student prototype. No purchase or sign-up is available.</p>
+    </section>
+
+    <section class="faq-section content-section" id="questions">
+      <div class="section-intro">
+        <p class="eyebrow">Good questions</p>
+        <h2>The little<br><span>details.</span></h2>
+        <p>A few things we think every cat person should know.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Do I need Mewsentry Plus for the flap to work?<span aria-hidden="true"></span></summary>
+          <p>No. Cat recognition and prey checks are designed to happen on the device. Plus is an optional concept subscription for cloud video storage and activity reports.</p>
+        </details>
+        <details>
+          <summary>What if Mewsentry gets the scan wrong?<span aria-hidden="true"></span></summary>
+          <p>A real product should include a safe manual override and clear controls. This prototype demonstrates possible decisions only; it has no working camera or AI.</p>
+        </details>
+        <details>
+          <summary>Does the activity report use real cat data?<span aria-hidden="true"></span></summary>
+          <p>No. The chart is made from fictional sample data. A real service should make video storage opt-in and explain how to view, export, and delete data.</p>
+        </details>
+      </div>
     </section>
 
     <section class="closing-cta">

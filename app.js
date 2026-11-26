@@ -14,6 +14,90 @@
   document.getElementById("subscription-price").textContent = STARTUP.subscriptionPrice;
   document.getElementById("subscription-cadence").textContent = STARTUP.subscriptionCadence;
 
+  const reportPeriodButtons = document.querySelectorAll(".period-button");
+  const activityChart = document.getElementById("activity-chart");
+  const chartDetail = document.getElementById("chart-detail");
+  const reportFields = {
+    date: document.getElementById("report-date"),
+    visits: document.getElementById("report-visits"),
+    pauses: document.getElementById("report-pauses"),
+    busiest: document.getElementById("report-busy"),
+    chartTitle: document.getElementById("chart-title"),
+    chartCaption: document.getElementById("chart-caption"),
+    insight: document.getElementById("report-insight")
+  };
+
+  function renderActivityReport(period) {
+    const report = ACTIVITY_REPORTS[period];
+    if (!report) {
+      return;
+    }
+
+    reportFields.date.textContent = report.date;
+    reportFields.visits.textContent = report.visits;
+    reportFields.pauses.textContent = report.pauses;
+    reportFields.busiest.textContent = report.busiest;
+    reportFields.chartTitle.textContent = report.chartTitle;
+    reportFields.chartCaption.textContent = report.chartCaption;
+    reportFields.insight.textContent = report.insight;
+    activityChart.setAttribute("aria-label", report.chartLabel);
+
+    reportPeriodButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", button.dataset.period === period ? "true" : "false");
+    });
+
+    const highestCount = report.bars.reduce(function (highest, bar) {
+      return Math.max(highest, bar.value);
+    }, 0);
+    const busiestIndex = report.bars.findIndex(function (bar) {
+      return bar.value === highestCount;
+    });
+    const chartColumns = report.bars.map(function (bar, index) {
+      const column = document.createElement("button");
+      column.type = "button";
+      column.className = "chart-column" + (index === busiestIndex ? " is-selected" : "");
+      column.setAttribute("aria-pressed", index === busiestIndex ? "true" : "false");
+      column.setAttribute("aria-label", bar.label + ": " + bar.value + " door visits");
+
+      const count = document.createElement("span");
+      count.className = "chart-count";
+      count.textContent = bar.value;
+
+      const rail = document.createElement("span");
+      rail.className = "chart-rail";
+      const fill = document.createElement("span");
+      fill.className = "chart-fill";
+      fill.style.height = (highestCount === 0 ? 4 : Math.max(4, bar.value / highestCount * 100)) + "%";
+      rail.appendChild(fill);
+
+      const label = document.createElement("span");
+      label.className = "chart-label";
+      label.textContent = bar.label;
+
+      column.append(count, rail, label);
+      column.addEventListener("click", function () {
+        activityChart.querySelectorAll(".chart-column").forEach(function (otherColumn) {
+          const selected = otherColumn === column;
+          otherColumn.classList.toggle("is-selected", selected);
+          otherColumn.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        chartDetail.textContent = bar.label + ": " + bar.value + " door visits";
+      });
+      return column;
+    });
+
+    activityChart.replaceChildren.apply(activityChart, chartColumns);
+    const busiestBar = report.bars[busiestIndex];
+    chartDetail.textContent = busiestBar.label + ": " + busiestBar.value + " door visits";
+  }
+
+  reportPeriodButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      renderActivityReport(button.dataset.period);
+    });
+  });
+  renderActivityReport("week");
+
   let visitor = "miso";
   let carryingPrey = false;
 
