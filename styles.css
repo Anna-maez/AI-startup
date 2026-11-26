@@ -559,7 +559,7 @@ main { overflow: hidden; }
   background: linear-gradient(145deg, #fffdfd, #fff7fa);
   box-shadow: 0 18px 48px rgb(140 73 101 / 8%);
 }
-.report-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.report-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
 .report-profile { display: flex; align-items: center; gap: 9px; }
 .report-avatar {
   width: 35px;
@@ -574,7 +574,7 @@ main { overflow: hidden; }
 .report-profile > span:last-child { display: flex; flex-direction: column; }
 .report-profile strong { font-family: var(--display); font-size: 11px; }
 .report-profile small { color: var(--muted); font-size: 8px; }
-.report-period { display: flex; padding: 3px; border: 1px solid #f0e2e8; border-radius: 999px; background: #fff; }
+.report-period { display: flex; flex: 0 0 auto; padding: 3px; border: 1px solid #f0e2e8; border-radius: 999px; background: #fff; }
 .period-button {
   min-height: 26px;
   padding: 3px 10px;
@@ -590,7 +590,7 @@ main { overflow: hidden; }
 .period-button[aria-pressed="true"] { color: #fff; background: #ad6482; }
 .report-date { margin: 18px 0 9px; color: #92818a; font-size: 8px; font-weight: 600; }
 .report-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.report-stat { min-width: 0; display: flex; flex-direction: column; padding: 11px 12px; border: 1px solid #f3e7ec; border-radius: 12px; background: rgb(255 255 255 / 70%); }
+.report-stat { min-width: 0; display: flex; flex-direction: column; padding: 11px 12px; border: 1px solid #f3e7ec; border-radius: 12px; background: rgb(255 255 255 / 70%); overflow-wrap: anywhere; }
 .report-stat > span { color: #897b82; font-size: 8px; }
 .report-stat strong { margin-top: 2px; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -.8px; line-height: 1.25; }
 .report-stat .stat-time { font-size: 15px; letter-spacing: -.3px; }
@@ -875,6 +875,14 @@ main { overflow: hidden; }
   .closing-cta h2 { font-size: 34px; }
   .site-footer { flex-wrap: wrap; justify-content: center; gap: 10px 18px; padding: 19px; }
   .site-footer > p { order: 2; flex-basis: 100%; }
+}
+
+@media (max-width: 380px) {
+  .report-stats { grid-template-columns: 1fr; }
+  .report-stat { padding: 9px 11px; }
+  .report-stat strong, .report-stat .stat-time { font-size: 17px; }
+  .report-stat small { font-size: 7px; }
+  .chart-label { font-size: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
