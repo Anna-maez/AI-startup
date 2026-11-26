@@ -14,52 +14,126 @@
   document.getElementById("subscription-price").textContent = STARTUP.subscriptionPrice;
   document.getElementById("subscription-cadence").textContent = STARTUP.subscriptionCadence;
 
-  const scenarios = {
-    miso: {
-      state: "approved",
-      icon: "✓",
-      title: "Entry approved",
-      message: "Miso is recognized. No prey detected.",
-      latch: "UNLOCKED"
-    },
-    prey: {
-      state: "blocked",
-      icon: "!",
-      title: "Catch detected",
-      message: "A mouse spotted. The flap stays locked until it’s dropped.",
-      latch: "LOCKED"
-    },
-    stranger: {
-      state: "unknown",
-      icon: "×",
-      title: "Visitor not recognized",
-      message: "This face doesn't match Miso. No entry granted.",
-      latch: "LOCKED"
-    }
-  };
+  let visitor = "miso";
+  let carryingPrey = false;
 
-  const result = document.getElementById("scan-result");
+  const visitorButtons = document.querySelectorAll(".scenario-button");
+  const preyToggle = document.getElementById("prey-toggle");
+  const preyDescription = document.getElementById("prey-description");
+  const scanButton = document.getElementById("scan-button");
+  const scanButtonLabel = document.getElementById("scan-button-label");
+  const scanResult = document.getElementById("scan-result");
   const resultIcon = document.getElementById("result-icon");
   const resultTitle = document.getElementById("result-title");
   const resultMessage = document.getElementById("result-message");
   const latchState = document.getElementById("latch-state");
+  const scanLabel = document.querySelector(".scan-text");
+  const deviceScene = document.querySelector(".device-scene");
+  const faceProgress = document.getElementById("face-progress");
+  const preyProgress = document.getElementById("prey-progress");
 
-  document.querySelectorAll(".scenario-button").forEach(function (button) {
+  function resetResult() {
+    scanResult.dataset.state = "idle";
+    deviceScene.dataset.door = "idle";
+    resultIcon.textContent = "♡";
+    resultTitle.textContent = "Ready when you are";
+    resultMessage.textContent = "Run a scan to see if the flap opens.";
+    latchState.textContent = "WAITING";
+    scanLabel.textContent = visitor === "miso" ? "MISO · READY TO SCAN" : "NEW VISITOR · READY TO SCAN";
+    faceProgress.classList.remove("is-active", "is-done");
+    preyProgress.classList.remove("is-active", "is-done");
+  }
+
+  function setControlsDisabled(disabled) {
+    visitorButtons.forEach(function (button) {
+      button.disabled = disabled;
+    });
+    preyToggle.disabled = disabled;
+    scanButton.disabled = disabled;
+  }
+
+  visitorButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      const scenario = scenarios[button.dataset.scenario];
-      if (!scenario) {
-        return;
-      }
-
-      document.querySelectorAll(".scenario-button").forEach(function (choice) {
+      visitor = button.dataset.visitor;
+      visitorButtons.forEach(function (choice) {
         choice.setAttribute("aria-pressed", choice === button ? "true" : "false");
       });
-
-      result.dataset.state = scenario.state;
-      resultIcon.textContent = scenario.icon;
-      resultTitle.textContent = scenario.title;
-      resultMessage.textContent = scenario.message;
-      latchState.textContent = scenario.latch;
+      resetResult();
     });
+  });
+
+  preyToggle.addEventListener("click", function () {
+    carryingPrey = !carryingPrey;
+    preyToggle.setAttribute("aria-checked", carryingPrey ? "true" : "false");
+    preyDescription.textContent = carryingPrey ? "Yep, catch in tow" : "Nope, empty paws";
+    resetResult();
+  });
+
+  scanButton.addEventListener("click", function () {
+    setControlsDisabled(true);
+    scanButton.setAttribute("aria-busy", "true");
+    scanButtonLabel.textContent = "Checking the doorstep…";
+    deviceScene.classList.add("is-scanning");
+    faceProgress.classList.add("is-active");
+    scanLabel.textContent = visitor === "miso" ? "CHECKING MISO..." : "CHECKING VISITOR...";
+    scanResult.dataset.state = "scanning";
+    resultIcon.textContent = "…";
+    resultTitle.textContent = "A quick little check";
+    resultMessage.textContent = "Matching a face, then checking for a catch.";
+    latchState.textContent = "SCANNING";
+
+    window.setTimeout(function () {
+      faceProgress.classList.remove("is-active");
+      faceProgress.classList.add("is-done");
+      preyProgress.classList.add("is-active");
+    }, 420);
+
+    window.setTimeout(function () {
+      let outcome;
+      if (visitor !== "miso") {
+        outcome = {
+          state: "unknown",
+          icon: "×",
+          title: "Not Miso’s profile",
+          message: "This neighbor cat isn’t on the guest list. The flap stays locked.",
+          latch: "LOCKED",
+          label: "VISITOR · NO MATCH"
+        };
+      } else if (carryingPrey) {
+        outcome = {
+          state: "blocked",
+          icon: "!",
+          title: "A little catch detected",
+          message: "Miso is recognized, but there’s a mouse in tow. Drop it and scan again.",
+          latch: "LOCKED",
+          label: "MISO · CATCH DETECTED"
+        };
+      } else {
+        outcome = {
+          state: "approved",
+          icon: "✓",
+          title: "Come on in, Miso!",
+          message: "Right face, empty paws. The flap is opening.",
+          latch: "UNLOCKED",
+          label: "MISO · FACE MATCH"
+        };
+      }
+
+      scanResult.dataset.state = outcome.state;
+      deviceScene.dataset.door = outcome.state;
+      resultIcon.textContent = outcome.icon;
+      resultTitle.textContent = outcome.title;
+      resultMessage.textContent = outcome.message;
+      latchState.textContent = outcome.latch;
+      scanLabel.textContent = outcome.label;
+      faceProgress.classList.remove("is-active");
+      faceProgress.classList.add("is-done");
+      preyProgress.classList.remove("is-active");
+      preyProgress.classList.add("is-done");
+      deviceScene.classList.remove("is-scanning");
+      setControlsDisabled(false);
+      scanButton.removeAttribute("aria-busy");
+      scanButtonLabel.textContent = "Scan again";
+    }, 900);
   });
 })();

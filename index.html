@@ -67,32 +67,52 @@
               <div class="flap-base"><span></span><span></span><span></span></div>
             </div>
           </div>
-          <div class="scan-label"><span class="scan-corner"></span><span class="scan-text">MISO · FACE MATCH</span><span class="scan-corner"></span></div>
+          <div class="scan-label"><span class="scan-corner"></span><span class="scan-text">MISO · READY TO SCAN</span><span class="scan-corner"></span></div>
           <div class="floor-line"></div>
         </div>
 
         <div class="demo-panel">
           <div class="demo-heading">
             <div>
-              <p class="panel-kicker">A little preview</p>
+              <p class="panel-kicker">Your turn to try</p>
               <h2>What’s at the door?</h2>
             </div>
             <span class="demo-badge">DEMO</span>
           </div>
-          <div class="scenario-picker" role="group" aria-label="Choose a visitor to simulate">
-            <button type="button" class="scenario-button" data-scenario="miso" aria-pressed="true">Miso, empty-pawed</button>
-            <button type="button" class="scenario-button" data-scenario="prey" aria-pressed="false">Miso with a catch</button>
-            <button type="button" class="scenario-button" data-scenario="stranger" aria-pressed="false">A new visitor</button>
-          </div>
-          <div class="scan-result" id="scan-result" data-state="approved" aria-live="polite">
-            <span class="result-icon" id="result-icon" aria-hidden="true">✓</span>
-            <div class="result-copy">
-              <strong id="result-title">Entry approved</strong>
-              <span id="result-message">Miso is recognized. No prey detected.</span>
+          <div class="demo-controls">
+            <div class="control-group">
+              <span class="control-label" id="visitor-label">Who’s visiting?</span>
+              <div class="scenario-picker" role="group" aria-labelledby="visitor-label">
+                <button type="button" class="scenario-button" data-visitor="miso" aria-pressed="true">🐱 Miso</button>
+                <button type="button" class="scenario-button" data-visitor="stranger" aria-pressed="false">🐈 Neighbor cat</button>
+              </div>
             </div>
-            <span class="latch-state" id="latch-state">UNLOCKED</span>
+            <button type="button" class="prey-toggle" id="prey-toggle" role="switch" aria-checked="false">
+              <span class="toggle-copy">
+                <strong>Carrying a little catch?</strong>
+                <span id="prey-description">Nope, empty paws</span>
+              </span>
+              <span class="toggle-track" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" class="scan-button" id="scan-button">
+              <span class="scan-button-icon" aria-hidden="true">✦</span>
+              <span id="scan-button-label">Run doorstep scan</span>
+            </button>
           </div>
-          <p class="demo-disclaimer">Concept demo only — no camera or AI is running.</p>
+          <div class="scan-progress" id="scan-progress" aria-hidden="true">
+            <span class="progress-step" id="face-progress">01 <span>Face match</span></span>
+            <span class="progress-line"></span>
+            <span class="progress-step" id="prey-progress">02 <span>Prey check</span></span>
+          </div>
+          <div class="scan-result" id="scan-result" data-state="idle" aria-live="polite">
+            <span class="result-icon" id="result-icon" aria-hidden="true">♡</span>
+            <div class="result-copy">
+              <strong id="result-title">Ready when you are</strong>
+              <span id="result-message">Pick a visitor, then run a scan to see what happens.</span>
+            </div>
+            <span class="latch-state" id="latch-state">WAITING</span>
+          </div>
+          <p class="demo-disclaimer">Just for fun — this is a simulation, not a real camera or AI.</p>
         </div>
       </div>
     </section>
